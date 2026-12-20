@@ -6,9 +6,17 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\DTOs\Livre\CreateLivreDTO;
 use App\DTOs\Livre\UpdateLivreDTO;
+use App\Services\LivreService;
 
 class LivreController extends Controller
 {
+  protected $livreService;
+
+    public function __construct(LivreService $livreService)
+    {
+        $this->livreService = $livreService;
+    }
+
      public function index()
 {
     $livres = $this->livreService->getAllLivres();
